@@ -330,18 +330,20 @@ Panel {
     }
   }
 
-  // The dot and the count sit beside the icon, not on it, so the icon can use
-  // most of the bar's height. On a vertical bar they stack below it.
+  // The dot and the count sit beside the icon, not on it, so they never cover
+  // it. On a vertical bar they stack below it.
   WidgetButton {
     id: button
     anchors.fill: parent
     bar: root.bar
     labelVisible: false
     hasVisualContent: true
-    readonly property real iconSize: Math.round(barSize * 0.74)
-    readonly property real sideMargin: Style.space(5)
-    fixedWidth: vertical ? -1 : Math.ceil(indicators.implicitWidth) + sideMargin * 2
-    fixedHeight: vertical ? Math.ceil(indicators.implicitHeight) + sideMargin * 2 : -1
+    // As tall as the bar's other icons. The gopher fills 242 of its image's 256
+    // pixels, so the image is drawn that much larger.
+    readonly property real iconSize: Style.bar.iconSize * 256 / 242
+    readonly property real sideMargin: Math.max(0, (Style.bar.iconSlot - iconSize) / 2)
+    fixedWidth: vertical ? -1 : Math.round(indicators.implicitWidth + sideMargin * 2)
+    fixedHeight: vertical ? Math.round(indicators.implicitHeight + sideMargin * 2) : -1
     tooltipText: root.statusText + (root.unread > 0 ? " · " + root.unread + " unread" : "")
     onPressed: function(b) {
       if (b === Qt.MiddleButton) {
