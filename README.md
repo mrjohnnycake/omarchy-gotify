@@ -26,7 +26,7 @@ This is a fork of [yey3men2/omarchy-gotify](https://github.com/yey3men2/omarchy-
   logo when it has none) and priority-aware urgency
 - Catch-up summaries after lock, sleep, or connection gaps instead of notification storms
 - A master desktop-notification switch that leaves polling and inbox history active
-- Unread badge and connection-status indicator, both optional
+- Unread count and connection-status dot beside the bar icon, both optional
 - Searchable filtering across every application configured in Gotify
 - Configurable message-history size with paginated offline catch-up
 - Application logos, readable message previews, and relative timestamps

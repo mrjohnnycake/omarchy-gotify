@@ -330,22 +330,19 @@ Panel {
     }
   }
 
-  BarIconButton {
+  // The dot and the count sit beside the icon, not on it, so the icon can use
+  // most of the bar's height. On a vertical bar they stack below it.
+  WidgetButton {
     id: button
     anchors.fill: parent
     bar: root.bar
-    slotSize: Style.bar.statusSlot
-    active: root.opened || root.unread > 0
+    labelVisible: false
+    hasVisualContent: true
+    readonly property real iconSize: Math.round(barSize * 0.74)
+    readonly property real sideMargin: Style.space(5)
+    fixedWidth: vertical ? -1 : Math.ceil(indicators.implicitWidth) + sideMargin * 2
+    fixedHeight: vertical ? Math.ceil(indicators.implicitHeight) + sideMargin * 2 : -1
     tooltipText: root.statusText + (root.unread > 0 ? " · " + root.unread + " unread" : "")
-    iconComponent: Component {
-      Image {
-        source: Qt.resolvedUrl("assets/gotify-icon.png")
-        fillMode: Image.PreserveAspectFit
-        smooth: true
-        mipmap: true
-        opacity: root.configured ? 1.0 : 0.45
-      }
-    }
     onPressed: function(b) {
       if (b === Qt.MiddleButton) {
         pollProcess.running = true
@@ -353,32 +350,44 @@ Panel {
       } else root.toggle()
     }
 
-    Text {
-      visible: root.showUnreadIndicator && root.unread > 0
-      anchors.right: parent.right
-      anchors.top: parent.top
-      anchors.rightMargin: 1
-      anchors.topMargin: -1
-      text: root.unread > 99 ? "99+" : String(root.unread)
-      textFormat: Text.PlainText
-      color: root.themeUrgent
-      font.family: root.bar ? root.bar.fontFamily : Style.font.family
-      font.bold: true
-      font.pixelSize: root.unread > 9 ? 8 : 10
-    }
+    Grid {
+      id: indicators
+      anchors.centerIn: parent
+      rows: button.vertical ? -1 : 1
+      columns: button.vertical ? 1 : -1
+      spacing: Style.space(4)
+      horizontalItemAlignment: Grid.AlignHCenter
+      verticalItemAlignment: Grid.AlignVCenter
+      scale: button.pressScale
 
-    Rectangle {
-      visible: root.showConnectionIndicator && root.configured
-      anchors.left: parent.left
-      anchors.bottom: parent.bottom
-      anchors.leftMargin: 2
-      anchors.bottomMargin: 2
-      width: 6
-      height: 6
-      radius: 3
-      color: root.online ? "#4ade80" : (root.themeUrgent)
-      border.width: 1
-      border.color: root.themeBackground
+      Image {
+        width: button.iconSize
+        height: button.iconSize
+        source: Qt.resolvedUrl("assets/gotify-icon.png")
+        fillMode: Image.PreserveAspectFit
+        smooth: true
+        mipmap: true
+        opacity: root.configured ? 1.0 : 0.45
+      }
+
+      Rectangle {
+        visible: root.showConnectionIndicator && root.configured
+        width: Style.space(6)
+        height: width
+        radius: width / 2
+        color: root.online ? "#4ade80" : root.themeUrgent
+      }
+
+      Text {
+        visible: root.showUnreadIndicator && root.unread > 0
+        text: root.unread > 99 ? "99+" : String(root.unread)
+        textFormat: Text.PlainText
+        color: root.themeUrgent
+        font.family: root.bar ? root.bar.fontFamily : Style.font.family
+        font.bold: true
+        font.pixelSize: button.vertical ? Style.font.caption : Style.font.body
+        renderType: Text.NativeRendering
+      }
     }
   }
 
