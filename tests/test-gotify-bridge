@@ -116,5 +116,9 @@ export TEST_SCENARIO=activeburst
 "$bridge" poll
 assert_json "$state" '.lastId == 10 and .unread == 6' 'active burst processing'
 [[ $(wc -l <"$TEST_LOG") -eq 6 ]] || fail 'active burst was summarized'
+# Pictures go through --image; -i only takes icon-theme names, and a path
+# there left the card showing a letter instead of the Gotify logo.
+grep -q -- '--image .*gotify-notification\.png' "$TEST_LOG" || fail 'notification is not sent with the Gotify image'
+! grep -qE -- '(^| )(-i|-g) ' "$TEST_LOG" || fail 'notification still uses -i or -g for its picture'
 
 printf 'PASS: gotify bridge regression tests\n'

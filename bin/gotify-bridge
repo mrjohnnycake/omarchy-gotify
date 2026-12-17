@@ -174,14 +174,12 @@ notify_message() {
   urgency=normal
   (( priority >= 8 )) && urgency=critical
   (( priority <= 1 )) && urgency=low
+  # A picture file goes through --image: -i takes an icon-theme name only, so
+  # a path there was dropped and the card fell back to a small letter "G".
   app_icon=$(application_icon "$app_id" "$applications" 2>/dev/null || true)
-  if [[ -n $app_icon ]]; then
-    omarchy-notification-send --app-name Gotify -i "$app_icon" -u "$urgency" \
-      "$title" "$body" --exec xdg-open "$click_url"
-  else
-    omarchy-notification-send --app-name Gotify -g "󰊪" -u "$urgency" \
-      "$title" "$body" --exec xdg-open "$click_url"
-  fi
+  [[ -n $app_icon ]] || app_icon="$plugin_dir/assets/gotify-notification.png"
+  omarchy-notification-send --app-name Gotify --image "$app_icon" -u "$urgency" \
+    "$title" "$body" --exec xdg-open "$click_url"
 }
 
 notify_catch_up() {
@@ -193,7 +191,7 @@ notify_catch_up() {
     sort_by(-.count, .name) | .[:3] |
     map(.name + " (" + (.count|tostring) + ")") | join(", ")' <<<"$items")
   [[ -n $summary ]] || summary="Open Gotify to review them."
-  omarchy-notification-send --app-name Gotify -i "$plugin_dir/assets/gotify-banner.png" -u normal \
+  omarchy-notification-send --app-name Gotify --image "$plugin_dir/assets/gotify-notification.png" -u normal \
     "$count Gotify messages received while away" "$summary" --exec xdg-open "$server"
 }
 
