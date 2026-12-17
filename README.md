@@ -6,7 +6,8 @@ scrollable, searchable panel.
 
 ## Features
 
-- Native desktop notifications with channel icons and priority-aware urgency
+- Native desktop notifications with each application's Gotify logo (or the Gotify
+  logo when it has none) and priority-aware urgency
 - Catch-up summaries after lock, sleep, or connection gaps instead of notification storms
 - A master desktop-notification switch that leaves polling and inbox history active
 - Unread badge and connection-status indicator, both optional
@@ -15,6 +16,7 @@ scrollable, searchable panel.
 - Application logos, readable message previews, and relative timestamps
 - Click-through to safe HTTP(S) links supplied by Gotify messages
 - In-panel server and client-token configuration
+- A pin button that keeps the inbox open when you click into other windows
 
 ## Requirements
 
@@ -43,6 +45,12 @@ an application token will not work.
   safe action URL is present.
 - Middle-click the bar icon to request an immediate refresh.
 - Use the gear to update the connection, notification, and indicator preferences.
+- Use the pin beside the gear to keep the inbox open while you work in other
+  windows, such as when copying the server URL and token. While pinned, clicks
+  and typing go to other windows until the pointer is back over the inbox. The
+  pin stays set until you click it again; the bar icon still closes the inbox.
+- Settings you were editing, and anything typed into them, are still there
+  when the inbox is reopened.
 
 Desktop notifications are enabled by default. When catch-up summaries are
 enabled, multiple messages accumulated while the session was locked produce one
