@@ -24,6 +24,7 @@ Panel {
   property var messages: []
   property string loadError: ""
   property bool settingsOpen: false
+  property bool pinned: false
   property bool savingSettings: false
   property string settingsNotice: ""
   property bool showConnectionIndicator: true
@@ -387,6 +388,10 @@ Panel {
     owner: root
     bar: root.bar
     open: root.opened
+    // Pinned: only the card takes clicks and the keyboard goes back to the
+    // focused window, so the inbox stays up when focus moves elsewhere.
+    // Typing in the settings or the app search needs the keyboard back.
+    yielding: root.pinned && !root.settingsOpen && !appFilter.popupOpen
     contentWidth: fittedContentWidth(Style.space(420))
     contentHeight: fittedContentHeight(Math.min(messageColumn.implicitHeight, Style.space(620)))
 
@@ -437,7 +442,7 @@ Panel {
           Column {
             anchors.left: headerIcon.right
             anchors.leftMargin: Style.space(10)
-            anchors.right: settingsButton.left
+            anchors.right: pinButton.left
             anchors.rightMargin: Style.space(8)
             anchors.verticalCenter: parent.verticalCenter
             spacing: Style.space(2)
@@ -460,6 +465,19 @@ Panel {
               font.family: root.bar ? root.bar.fontFamily : Style.font.family
               font.pixelSize: Style.font.caption
             }
+          }
+
+          Button {
+            id: pinButton
+            anchors.right: settingsButton.left
+            anchors.rightMargin: Style.space(4)
+            anchors.verticalCenter: parent.verticalCenter
+            iconText: root.pinned ? "󰐃" : "󰤱"
+            iconSize: Style.font.icon
+            bordered: false
+            foreground: root.themeForeground
+            tooltipText: root.pinned ? "Unpin: close when focus leaves" : "Pin: keep open when focus leaves"
+            onClicked: root.pinned = !root.pinned
           }
 
           Button {
@@ -678,6 +696,7 @@ Panel {
         }
 
         SearchableDropdown {
+          id: appFilter
           visible: !root.settingsOpen && root.applications.length > 1
           width: parent.width
           showLabel: false
