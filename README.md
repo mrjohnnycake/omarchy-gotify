@@ -30,7 +30,7 @@ The plugin does not require root access or install a system service.
 ## Install
 
 ```sh
-omarchy plugin add https://github.com/yey3men2/omarchy-gotify.git --enable
+omarchy plugin add https://github.com/mrjohnnycake/omarchy-gotify.git --enable
 ```
 
 Click the Gotify icon, select the gear, enter the server URL and client token,
