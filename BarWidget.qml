@@ -186,7 +186,6 @@ Panel {
 
   onOpenedChanged: {
     if (opened) {
-      settingsOpen = false
       refreshMessages()
       markReadProcess.running = true
       unread = 0
@@ -388,16 +387,20 @@ Panel {
     owner: root
     bar: root.bar
     open: root.opened
-    // Pinned: only the card takes clicks and the keyboard goes back to the
-    // focused window, so the inbox stays up when focus moves elsewhere.
-    // Typing in the settings or the app search needs the keyboard back.
-    yielding: root.pinned && !root.settingsOpen && !appFilter.popupOpen
+    // Pinned: while the pointer is away from the card, only the card takes
+    // clicks and the keyboard goes back to the focused window, so the inbox
+    // stays up while you work elsewhere. With the pointer over the card it
+    // takes the keyboard back for typing and pasting. An open dropdown list
+    // can reach past the card, so it keeps the panel whole while it shows.
+    yielding: root.pinned && !cardHover.hovered
+      && !appFilter.popupOpen && !fetchLimitDropdown.popupOpen
     contentWidth: fittedContentWidth(Style.space(420))
     contentHeight: fittedContentHeight(Math.min(messageColumn.implicitHeight, Style.space(620)))
 
     Flickable {
       anchors.fill: parent
       contentWidth: width
+      HoverHandler { id: cardHover }
       contentHeight: messageColumn.implicitHeight
       clip: true
       boundsBehavior: Flickable.StopAtBounds
