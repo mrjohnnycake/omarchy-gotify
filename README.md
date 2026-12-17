@@ -19,6 +19,9 @@ This is a fork of [yey3men2/omarchy-gotify](https://github.com/yey3men2/omarchy-
   to `omarchy-notification-send -i`, which only accepts icon-theme names, so
   notifications showed a small letter "G" instead. Logos are now sent with
   `--image`, and messages from applications without a logo use the Gotify logo.
+- **New bar icon.** The bar shows the white Gotify gopher instead of an
+  envelope. The unread count and connection dot now sit beside the icon instead
+  of covering it, and each can still be turned off in the settings.
 
 ## Features
 
