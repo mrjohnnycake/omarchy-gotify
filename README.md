@@ -4,6 +4,22 @@ A Gotify inbox for the Omarchy Quattro bar. It delivers new Gotify messages
 through Omarchy's native notification service and keeps recent messages in a
 scrollable, searchable panel.
 
+## Changes from the original
+
+This is a fork of [yey3men2/omarchy-gotify](https://github.com/yey3men2/omarchy-gotify).
+
+- **Pin button.** In the original, the inbox closes as soon as you click
+  anywhere outside it, and reopening it resets the settings form. That made
+  first-time setup a trap: switching to another window to copy the server URL
+  or client token closed the panel, and whatever you had already pasted was
+  gone when you opened it again. The pin keeps the inbox open while you work in
+  other windows, and the settings now keep what you typed across a close and
+  reopen, pinned or not.
+- **Gotify logo in notifications.** The original passed the application's logo
+  to `omarchy-notification-send -i`, which only accepts icon-theme names, so
+  notifications showed a small letter "G" instead. Logos are now sent with
+  `--image`, and messages from applications without a logo use the Gotify logo.
+
 ## Features
 
 - Native desktop notifications with each application's Gotify logo (or the Gotify
