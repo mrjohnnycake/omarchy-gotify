@@ -338,9 +338,10 @@ Panel {
     bar: root.bar
     labelVisible: false
     hasVisualContent: true
-    // As tall as the bar's other icons. The gopher fills 242 of its image's 256
-    // pixels, so the image is drawn that much larger.
-    readonly property real iconSize: Style.bar.iconSize * 256 / 242
+    // A little taller than the bar's other icons (16 px beside their 14), so the
+    // gopher's detail shows. It fills 242 of its image's 256 pixels, so the
+    // image is drawn that much larger.
+    readonly property real iconSize: Math.round(Style.bar.iconSize * 8 / 7) * 256 / 242
     readonly property real sideMargin: Math.max(0, (Style.bar.iconSlot - iconSize) / 2)
     fixedWidth: vertical ? -1 : Math.round(indicators.implicitWidth + sideMargin * 2)
     fixedHeight: vertical ? Math.round(indicators.implicitHeight + sideMargin * 2) : -1
