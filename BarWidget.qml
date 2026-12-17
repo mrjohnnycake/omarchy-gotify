@@ -339,9 +339,10 @@ Panel {
     tooltipText: root.statusText + (root.unread > 0 ? " · " + root.unread + " unread" : "")
     iconComponent: Component {
       Image {
-        source: Qt.resolvedUrl("assets/gotify.svg")
+        source: Qt.resolvedUrl("assets/gotify-icon.png")
         fillMode: Image.PreserveAspectFit
         smooth: true
+        mipmap: true
         opacity: root.configured ? 1.0 : 0.45
       }
     }
@@ -772,9 +773,10 @@ Panel {
                   anchors.margins: Style.space(4)
                   source: String(modelData.iconUrl || "") !== ""
                     ? String(modelData.iconUrl)
-                    : Qt.resolvedUrl("assets/gotify.svg")
+                    : Qt.resolvedUrl("assets/gotify-icon.png")
                   fillMode: Image.PreserveAspectFit
                   smooth: true
+                  mipmap: true
                   asynchronous: true
                 }
               }

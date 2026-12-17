@@ -10,5 +10,6 @@ The original Go gopher was designed by Renee French. The Gotify notification
 icon was drawn by Choi Wong and optimized by Pander Musubi; its rights are held
 by the Gotify organization.
 
-`gotify.svg` is a compact adaptation of the official notification mark.
+`gotify-icon.png` is the white Gotify gopher, cut out on a transparent background
+from [an image posted on GitHub by Pander Musubi](https://user-images.githubusercontent.com/198964/172590677-6e2d9b27-d82e-457f-ab7d-eab9909851c0.png).
 `gotify-banner.png` is the official full-color Gotify logo.
